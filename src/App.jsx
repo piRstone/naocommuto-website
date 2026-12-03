@@ -8,6 +8,7 @@ import {
 import busStopImage from './assets/bus-stop.png'
 import appStoreBadgeFr from './assets/App_Store_Badge_FR.svg'
 import googlePlayBadgeFr from './assets/Google_Play_Store_badge_FR.svg'
+import homescreenImage from './assets/homescreen.png'
 import logo from './assets/logo-gradient.svg'
 import parkingFullImage from './assets/parking-full.png'
 import parkingOkImage from './assets/parking-ok.png'
@@ -26,6 +27,15 @@ const featureCards = [
     description:
       "Voyez en direct le temps d'attente des prochains bus et trams ou même bateaux à vos arrêts favoris, avec une lecture rapide pensée pour les trajets du quotidien.",
     tone: 'from-cyan-400/25 via-white/70 to-white/10',
+  },
+  {
+    id: 'voi',
+    icon: Bike,
+    label: 'Vélos électriques Voi',
+    title: 'Un vélo au départ ? Une place à l’arrivée ?',
+    description:
+      'Voyez les vélos disponibles au départ et les places estimées à l’arrivée. Ajoutez vos stations ou trajets favoris à l’accueil pour les retrouver avant de partir.',
+    tone: 'from-rose-300/30 via-white/70 to-white/10',
   },
   {
     id: 'parking',
@@ -120,7 +130,7 @@ function App() {
       </header>
 
       <main id="top" className="pb-16">
-        <section className="mx-auto grid w-full max-w-7xl gap-8 px-6 pb-20 pt-6 sm:px-8 lg:gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:px-12 lg:pb-28 lg:pt-12">
+        <section className="mx-auto grid w-full max-w-7xl gap-12 px-6 pb-20 pt-6 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:px-12 lg:pb-28 lg:pt-12">
           <div className="relative z-10 flex flex-col justify-center">
             <h1 className="max-w-3xl font-['Space_Grotesk',sans-serif] text-[clamp(2.25rem,10vw,3rem)] font-semibold leading-[0.96] tracking-[-0.05em] text-slate-950 sm:text-6xl lg:text-7xl">
               NaoCommuto, vos transports à Nantes en{' '}
@@ -147,15 +157,14 @@ function App() {
                 <ArrowRight className="h-4 w-4 text-white" />
               </a>
               <a
-                href="#voi"
-                className="glass-panel inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-slate-900 transition-transform duration-300 hover:-translate-y-0.5"
+                href="#features"
+                className="glass-panel inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-slate-900 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <Bike aria-hidden="true" className="h-4 w-4" />
-                Découvrir les vélos Voi
+                Voir les fonctionnalités
               </a>
             </div>
 
-            <div className="mt-10 hidden flex-wrap gap-3 lg:flex">
+            <div className="mt-10 flex flex-wrap gap-3">
               {quickFacts.map((fact) => (
                 <div
                   key={fact}
@@ -167,8 +176,14 @@ function App() {
             </div>
           </div>
 
-          <div className="flex items-center">
-            <VoiSpotlight />
+          <div className="float-slow">
+            <PhoneShell>
+              <img
+                src={homescreenImage}
+                alt="Capture d'écran de l'accueil NaoCommuto"
+                className="h-full w-full rounded-[1.4rem] object-cover"
+              />
+            </PhoneShell>
           </div>
         </section>
 
@@ -183,7 +198,7 @@ function App() {
           />
 
           <div
-            className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+            className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-6"
           >
             {featureCards.map((feature) => (
               <FeatureCard key={feature.id} feature={feature} />
@@ -338,7 +353,7 @@ function FeatureCard({ feature }) {
   const Icon = feature.icon
 
   return (
-    <article id={feature.id} className={`glass-panel feature-card overflow-hidden rounded-4xl p-6 sm:p-7 ${feature.id === 'parking-estimation' ? 'md:col-span-2 xl:col-span-1' : ''}`}>
+    <article id={feature.id} className={`glass-panel feature-card overflow-hidden rounded-4xl p-6 sm:p-7 ${feature.id === 'parking-estimation' ? 'xl:col-span-3' : 'xl:col-span-2'}`}>
       <div
         className={`absolute inset-0 bg-linear-to-br ${feature.tone} opacity-90`}
       />
@@ -383,6 +398,28 @@ function FeatureCard({ feature }) {
               </div>
             </div>
           )}
+          {feature.id === 'voi' && (
+            <figure className="m-0">
+              <a
+                href={voiJourneyImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ouvrir la capture de l’exemple de trajet Voi"
+                className="block overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/80 p-2 shadow-[0_16px_38px_rgba(136,19,55,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700"
+              >
+                <img
+                  src={voiJourneyImage}
+                  width="626"
+                  height="256"
+                  alt="Tuile trajet Voi dans NaoCommuto : 5 vélos disponibles au départ et 6 places estimées à l’arrivée."
+                  className="h-auto w-full rounded-2xl"
+                />
+              </a>
+              <figcaption className="mt-3 text-sm leading-6 text-slate-700">
+                Les places à l’arrivée sont indicatives.
+              </figcaption>
+            </figure>
+          )}
           {feature.id === 'parking-estimation' && (
             <figure className="m-0">
               <a
@@ -410,49 +447,13 @@ function FeatureCard({ feature }) {
   )
 }
 
-function VoiSpotlight() {
+function PhoneShell({ children }) {
   return (
-    <section
-      id="voi"
-      aria-labelledby="voi-title"
-      className="glass-panel w-full scroll-mt-6 overflow-hidden rounded-4xl p-5 sm:p-8"
-    >
-      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-br from-rose-200/75 via-white/50 to-orange-100/70" />
-      <div className="relative">
-        <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-rose-950">
-          <Bike aria-hidden="true" className="h-4 w-4" />
-          Vélos électriques Voi à Nantes
-        </p>
-        <h2 id="voi-title" className="mt-5 max-w-xl font-['Space_Grotesk',sans-serif] text-3xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-4xl">
-          À vélo ? Vérifiez le départ et l’arrivée en un coup d’œil.
-        </h2>
-        <p className="mt-4 max-w-xl text-base leading-7 text-slate-700">
-          Voyez combien de vélos sont disponibles au départ et combien de places
-          sont estimées à destination. Ajoutez vos stations ou trajets favoris
-          à l’accueil pour les retrouver avant de partir.
-        </p>
-        <figure className="mt-6">
-          <a
-            href={voiJourneyImage}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ouvrir la capture de l’exemple de trajet Voi"
-            className="block overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/80 p-2 shadow-[0_16px_38px_rgba(136,19,55,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700"
-          >
-            <img
-              src={voiJourneyImage}
-              width="626"
-              height="256"
-              alt="Tuile trajet Voi dans NaoCommuto : 5 vélos disponibles au départ et 6 places estimées à l’arrivée."
-              className="h-auto w-full rounded-2xl"
-            />
-          </a>
-          <figcaption className="mt-3 text-sm leading-6 text-slate-700">
-            Exemple dans NaoCommuto. Les places à l’arrivée sont indicatives.
-          </figcaption>
-        </figure>
+    <div className="phone-shell mx-auto w-full max-w-84 rounded-[2.4rem] p-3 shadow-[0_30px_90px_rgba(148,163,184,0.28)]">
+      <div className="phone-screen overflow-hidden rounded-4xl bg-[#f4f4f1]">
+        {children}
       </div>
-    </section>
+    </div>
   )
 }
 

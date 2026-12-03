@@ -123,39 +123,6 @@ select {
     0 28px 72px rgba(148, 163, 184, 0.22);
 }
 
-.phone-shell {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.56)),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.7), transparent 45%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-
-.phone-shell::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.25);
-}
-
-.phone-screen {
-  min-height: 39rem;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 10px 24px rgba(148, 163, 184, 0.12);
-}
-
-.float-slow {
-  animation: float 8s ease-in-out infinite;
-}
-
 .float-delayed {
   animation: float 9s ease-in-out infinite;
   animation-delay: -2.5s;
@@ -176,9 +143,5 @@ select {
   .hero-orb {
     height: 15rem;
     width: 15rem;
-  }
-
-  .phone-screen {
-    min-height: 34rem;
   }
 }

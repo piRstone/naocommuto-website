@@ -6,7 +6,6 @@ import {
   ChartNoAxesCombined,
 } from 'lucide-react'
 import busStopImage from './assets/bus-stop.png'
-import bikeJourneyImage from './assets/bike-journey.png'
 import appStoreBadgeFr from './assets/App_Store_Badge_FR.svg'
 import googlePlayBadgeFr from './assets/Google_Play_Store_badge_FR.svg'
 import homescreenImage from './assets/homescreen.png'
@@ -32,10 +31,10 @@ const featureCards = [
   {
     id: 'voi',
     icon: Bike,
-    label: 'Vélos VOI',
-    title: 'Un vélo au départ, une place à l’arrivée.',
+    label: 'Vélos électriques Voi',
+    title: 'Un vélo au départ ? Une place à l’arrivée ?',
     description:
-      'Suivez les vélos VOI en libre-service disponibles près de votre point de départ et les places estimées à l’arrivée pour préparer votre trajet en un coup d’œil.',
+      'Voyez les vélos disponibles au départ et les places estimées à l’arrivée. Ajoutez vos stations ou trajets favoris à l’accueil pour les retrouver avant de partir.',
     tone: 'from-rose-300/30 via-white/70 to-white/10',
   },
   {
@@ -56,20 +55,12 @@ const featureCards = [
       'Combien de places restera-t-il dans 5, 10 ou 15 minutes ? Consultez une estimation des disponibilités à venir dans votre parking relais pour mieux préparer votre arrivée.',
     tone: 'from-indigo-300/30 via-white/70 to-white/10',
   },
-  {
-    id: 'bicloo',
-    icon: Bike,
-    label: 'Naolib Vélo',
-    title: 'Pas un coup de pédale en trop.',
-    description:
-      "Vérifiez avant de partir si votre trajet à vélo est faisable entre votre station de départ et votre station d'arrivée.",
-    tone: 'from-lime-300/30 via-white/70 to-white/10',
-  },
+
 ]
 
 const quickFacts = [
   'Créé pour les transports nantais',
-  'Basé sur les données publiques Naolib',
+  'Données de mobilité locales',
   'Mises à jour en temps réel',
   '100 % gratuite et indépendante',
 ]
@@ -85,11 +76,15 @@ const faqItems = [
   },
   {
     question: 'Quelles informations peut-on consulter à Nantes ?',
-    answer: 'L’application permet de consulter les prochains passages de bus, de trams et de Navibus, la disponibilité des vélos et des places dans les stations Naolib Vélo, ainsi que les places restantes dans les parkings relais.',
+    answer: 'L’application permet de consulter les prochains passages de bus, de trams et de Navibus, les vélos Voi disponibles, les places estimées à destination, ainsi que les places restantes dans les parkings relais.',
+  },
+  {
+    question: 'Peut-on réserver ou déverrouiller un vélo Voi dans NaoCommuto ?',
+    answer: 'NaoCommuto vous aide à préparer le trajet et à retrouver vos favoris. Pour réserver ou déverrouiller un vélo, utilisez l’application Voi.',
   },
   {
     question: 'D’où viennent les données affichées dans l’application ?',
-    answer: 'NaoCommuto utilise les données publiques ouvertes de Nantes Métropole et des services de mobilité Naolib. Leur disponibilité et leur exactitude dépendent des fournisseurs de données : les informations sont fournies à titre indicatif.',
+    answer: 'NaoCommuto utilise des données de mobilité de Nantes Métropole et de ses opérateurs, dont Naolib et Voi. Les informations sont fournies à titre indicatif et dépendent des données disponibles.',
   },
   {
     question: 'NaoCommuto est-elle une application officielle de Naolib ?',
@@ -145,9 +140,9 @@ function App() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
-              NaoCommuto centralise les prochains passages de bus et trams, la
-              disponibilité des Naolib Vélo et les places restantes dans les
-              parkings relais pour vous faire gagner du temps tous les jours.
+              Un tram à prendre, un vélo Voi à trouver ou une place en parking
+              relais ? NaoCommuto réunit les disponibilités et les prochains
+              passages pour vous aider à choisir avant de partir.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -358,7 +353,7 @@ function FeatureCard({ feature }) {
   const Icon = feature.icon
 
   return (
-    <article id={feature.id} className={`glass-panel feature-card overflow-hidden rounded-4xl p-6 sm:p-7 ${feature.id === 'bicloo' ? 'md:col-span-2 xl:col-span-3' : feature.id === 'parking-estimation' ? 'xl:col-span-3' : 'xl:col-span-2'}`}>
+    <article id={feature.id} className={`glass-panel feature-card overflow-hidden rounded-4xl p-6 sm:p-7 ${feature.id === 'parking-estimation' ? 'xl:col-span-3' : 'xl:col-span-2'}`}>
       <div
         className={`absolute inset-0 bg-linear-to-br ${feature.tone} opacity-90`}
       />
@@ -385,15 +380,6 @@ function FeatureCard({ feature }) {
               />
             </div>
           )}
-          {feature.id === 'bicloo' && (
-            <div className="overflow-hidden p-3 rounded-[1.75rem] border border-white/70 bg-white/75 shadow-[0_18px_50px_rgba(148,163,184,0.18)] backdrop-blur-xl">
-              <img
-                src={bikeJourneyImage}
-                alt="Capture d'écran d'un trajet Naolib Vélo"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          )}
           {feature.id === 'parking' && (
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="overflow-hidden p-3 rounded-[1.75rem] border border-white/70 bg-white/75 shadow-[0_18px_50px_rgba(148,163,184,0.18)] backdrop-blur-xl">
@@ -413,14 +399,26 @@ function FeatureCard({ feature }) {
             </div>
           )}
           {feature.id === 'voi' && (
-            <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/75 p-3 shadow-[0_18px_50px_rgba(148,163,184,0.18)] backdrop-blur-xl">
-              <img
-                src={voiJourneyImage}
-                alt="Trajet VOI : 5 vélos disponibles au départ et 6 places estimées à l’arrivée"
-                className="h-auto w-full rounded-2xl"
-                loading="lazy"
-              />
-            </div>
+            <figure className="m-0">
+              <a
+                href={voiJourneyImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ouvrir la capture de l’exemple de trajet Voi"
+                className="block overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/80 p-2 shadow-[0_16px_38px_rgba(136,19,55,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700"
+              >
+                <img
+                  src={voiJourneyImage}
+                  width="626"
+                  height="256"
+                  alt="Tuile trajet Voi dans NaoCommuto : 5 vélos disponibles au départ et 6 places estimées à l’arrivée."
+                  className="h-auto w-full rounded-2xl"
+                />
+              </a>
+              <figcaption className="mt-3 text-sm leading-6 text-slate-700">
+                Les places à l’arrivée sont indicatives.
+              </figcaption>
+            </figure>
           )}
           {feature.id === 'parking-estimation' && (
             <figure className="m-0">
